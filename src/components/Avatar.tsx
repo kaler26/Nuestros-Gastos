@@ -5,7 +5,7 @@ interface AvatarProps {
   name: string;
   photoURL?: string | null;
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  tone?: 'emerald' | 'sky';
+  tone?: 'violet' | 'sky';
 }
 
 const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
@@ -16,8 +16,8 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 };
 
 const TONE_CLASSES: Record<NonNullable<AvatarProps['tone']>, string> = {
-  emerald:
-    'bg-emerald-100 text-emerald-800 ring-2 ring-emerald-500/25 dark:bg-emerald-900/60 dark:text-emerald-200 dark:ring-emerald-400/30',
+  violet:
+    'bg-violet-100 text-violet-800 ring-2 ring-violet-400/35 dark:bg-violet-900/50 dark:text-violet-200 dark:ring-violet-400/30',
   sky: 'bg-sky-100 text-sky-800 ring-2 ring-sky-500/25 dark:bg-sky-900/60 dark:text-sky-200 dark:ring-sky-400/30',
 };
 
@@ -25,7 +25,7 @@ export function Avatar({
   name,
   photoURL,
   size = 'sm',
-  tone = 'emerald',
+  tone = 'violet',
 }: AvatarProps) {
   const [imgError, setImgError] = useState(false);
 

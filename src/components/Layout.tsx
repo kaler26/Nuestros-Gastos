@@ -29,14 +29,14 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/85 safe-top">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 pb-3 pt-1">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-sm shadow-emerald-600/25">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-sm shadow-violet-500/25">
               <AppLogo className="h-6 w-6" />
             </div>
             <div>
               <h1 className="text-base font-bold leading-tight tracking-tight">
                 {workspace?.name || 'Nuestros Gastos'}
               </h1>
-              <p className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+              <p className="text-[11px] font-medium text-violet-600 dark:text-violet-300">
                 Espacio privado en pareja
               </p>
             </div>
@@ -94,7 +94,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
                 isActive
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`
             }
@@ -108,7 +108,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
                 isActive
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`
             }
@@ -123,7 +123,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
               type="button"
               onClick={onAddExpense}
               aria-label="Añadir gasto o pago"
-              className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/35 ring-4 ring-[#f6f8f7] transition hover:brightness-105 active:scale-95 dark:ring-[#090d16]"
+              className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-lg shadow-violet-500/35 ring-4 ring-[#f6f8f7] transition hover:brightness-105 active:scale-95 dark:ring-[#090d16]"
             >
               <Plus className="h-7 w-7 stroke-[2.5]" />
             </button>
@@ -134,7 +134,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
                 isActive
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`
             }
@@ -148,7 +148,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             className={({ isActive }) =>
               `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
                 isActive
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`
             }

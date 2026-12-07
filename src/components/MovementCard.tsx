@@ -34,8 +34,8 @@ export function MovementCard({
   const [expanded, setExpanded] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
-  const getTone = (uid: string): 'emerald' | 'sky' =>
-    uid === partnerPair[0].uid ? 'emerald' : 'sky';
+  const getTone = (uid: string): 'violet' | 'sky' =>
+    uid === partnerPair[0].uid ? 'violet' : 'sky';
 
   if (item.kind === 'settlement') {
     const s = item.settlement;
@@ -44,13 +44,13 @@ export function MovementCard({
     const creator = getMemberByUid(s.createdBy);
 
     return (
-      <article className="overflow-hidden rounded-2xl border border-emerald-200/80 bg-emerald-50/60 shadow-xs transition-all dark:border-emerald-900/60 dark:bg-emerald-950/25">
+      <article className="overflow-hidden rounded-2xl border border-violet-200/80 bg-violet-50/60 shadow-xs transition-all dark:border-violet-900/60 dark:bg-violet-950/25">
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex w-full items-center gap-3.5 p-3.5 text-left active:bg-emerald-100/50 dark:active:bg-emerald-900/30"
+          className="flex w-full items-center gap-3.5 p-3.5 text-left active:bg-violet-100/50 dark:active:bg-violet-900/30"
         >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-xs dark:bg-emerald-500">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-violet-500 text-white shadow-xs dark:bg-violet-400">
             <CheckCircle2 className="h-5 w-5" />
           </div>
 
@@ -59,7 +59,7 @@ export function MovementCard({
               <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Liquidación de deuda
               </span>
-              <span className="rounded-full bg-emerald-600/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300">
+              <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:bg-violet-400/15 dark:text-violet-300">
                 Liquidación
               </span>
             </div>
@@ -82,7 +82,7 @@ export function MovementCard({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="tabular-nums text-base font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="tabular-nums text-base font-bold text-violet-700 dark:text-violet-300">
               {formatEuroCents(s.amount)}
             </span>
             {expanded ? (
@@ -94,10 +94,10 @@ export function MovementCard({
         </button>
 
         {expanded && (
-          <div className="border-t border-emerald-200/70 bg-white/70 px-4 py-3 text-xs text-slate-600 dark:border-emerald-900/50 dark:bg-slate-900/50 dark:text-slate-300">
+          <div className="border-t border-violet-200/70 bg-white/70 px-4 py-3 text-xs text-slate-600 dark:border-violet-900/50 dark:bg-slate-900/50 dark:text-slate-300">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <UserCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <UserCheck className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
                 <span>
                   Registrado por{' '}
                   <strong className="font-medium text-slate-900 dark:text-slate-100">

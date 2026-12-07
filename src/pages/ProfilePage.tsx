@@ -176,7 +176,7 @@ export function ProfilePage() {
             <button
               type="submit"
               disabled={!isOnline}
-              className="rounded-2xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white"
+              className="rounded-2xl bg-violet-500 px-4 py-2 text-xs font-bold text-white"
             >
               Guardar
             </button>
@@ -195,7 +195,7 @@ export function ProfilePage() {
                   name={member.displayName}
                   photoURL={member.photoURL}
                   size="md"
-                  tone={idx === 0 ? 'emerald' : 'sky'}
+                  tone={idx === 0 ? 'violet' : 'sky'}
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export function ProfilePage() {
                       {member.displayName}
                     </span>
                     {isMe && (
-                      <span className="rounded-full bg-emerald-600/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                      <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-bold text-violet-700 dark:text-violet-300">
                         Tú
                       </span>
                     )}
@@ -226,7 +226,7 @@ export function ProfilePage() {
       {/* Cuentas autorizadas */}
       <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-3 flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+          <ShieldCheck className="h-5 w-5 text-violet-500 dark:text-violet-300" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Cuentas Gmail autorizadas
           </h2>
@@ -239,10 +239,10 @@ export function ProfilePage() {
           {ALLOWED_EMAILS.map((email) => (
             <li
               key={email}
-              className="flex items-center justify-between rounded-2xl border border-emerald-200/70 bg-emerald-50/50 px-3.5 py-2.5 text-xs font-medium text-emerald-950 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200"
+              className="flex items-center justify-between rounded-2xl border border-violet-200/70 bg-violet-50/50 px-3.5 py-2.5 text-xs font-medium text-violet-950 dark:border-violet-900/50 dark:bg-violet-950/30 dark:text-violet-200"
             >
               <span className="truncate">{email}</span>
-              <Check className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <Check className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
             </li>
           ))}
         </ul>
@@ -280,7 +280,7 @@ export function ProfilePage() {
       <section className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Tag className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <Tag className="h-4 w-4 text-violet-500 dark:text-violet-300" />
             <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
               Categorías ({categories.length})
             </h2>
@@ -289,7 +289,7 @@ export function ProfilePage() {
             type="button"
             disabled={!isOnline}
             onClick={openNewCategory}
-            className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xl bg-violet-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-violet-600 disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
             Nueva
@@ -299,7 +299,7 @@ export function ProfilePage() {
         {catFormOpen && (
           <form
             onSubmit={handleSaveCategory}
-            className="mb-4 space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/20"
+            className="mb-4 space-y-3 rounded-2xl border border-violet-200 bg-violet-50/40 p-3.5 dark:border-violet-900/60 dark:bg-violet-950/20"
           >
             <input
               type="text"
@@ -318,7 +318,7 @@ export function ProfilePage() {
                   onClick={() => setCatIcon(ic)}
                   className={`flex h-8 w-8 items-center justify-center rounded-xl border ${
                     catIcon === ic
-                      ? 'border-emerald-600 bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
+                      ? 'border-violet-500 bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-200'
                       : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
@@ -351,7 +351,7 @@ export function ProfilePage() {
               <button
                 type="submit"
                 disabled={savingCat || !isOnline}
-                className="rounded-xl bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white"
+                className="rounded-xl bg-violet-500 px-3.5 py-1.5 text-xs font-semibold text-white"
               >
                 {editingCategory ? 'Actualizar' : 'Crear'}
               </button>

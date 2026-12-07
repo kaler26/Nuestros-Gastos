@@ -132,10 +132,10 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
         aria-label="Balance de pareja"
         className={`relative overflow-hidden rounded-3xl p-5 text-white shadow-lg transition-all ${
           isSettled
-            ? 'bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-emerald-700/20'
+            ? 'bg-gradient-to-br from-violet-400 via-violet-500 to-purple-500 shadow-violet-500/20'
             : isUserDebtor
-              ? 'bg-gradient-to-br from-rose-600 to-rose-700 shadow-rose-700/20'
-              : 'bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 shadow-emerald-700/25'
+              ? 'bg-gradient-to-br from-rose-500 to-rose-600 shadow-rose-600/20'
+              : 'bg-gradient-to-br from-violet-400 via-violet-500 to-purple-500 shadow-violet-500/25'
         }`}
       >
         <div className="flex items-start justify-between gap-3">
@@ -173,7 +173,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
               name={memberA.displayName}
               photoURL={memberA.photoURL}
               size="md"
-              tone="emerald"
+              tone="violet"
             />
             <Avatar
               name={memberB.displayName}
@@ -234,7 +234,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
         {/* Barra visual de aportación */}
         <div className="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950">
           <div
-            className="h-full rounded-full bg-emerald-600 transition-all duration-500"
+            className="h-full rounded-full bg-violet-500 transition-all duration-500"
             style={{ width: `${paidAPercent}%` }}
           />
         </div>
@@ -245,7 +245,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
               member: memberA,
               paid: currentMonthSummary.paidByACents,
               share: currentMonthSummary.shareOfACents,
-              tone: 'emerald' as const,
+              tone: 'violet' as const,
             },
             {
               member: memberB,
@@ -290,7 +290,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
           </h2>
           <Link
             to="/movimientos"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 hover:underline dark:text-violet-300"
           >
             Ver todo
             <ArrowRight className="h-3.5 w-3.5" />
@@ -299,7 +299,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
 
         {recentItems.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white/70 p-8 text-center dark:border-slate-700 dark:bg-slate-900/50">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-300">
               <Receipt className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">
@@ -313,7 +313,7 @@ export function HomePage({ onAddExpense, onEditExpense }: HomePageProps) {
               type="button"
               disabled={!isOnline}
               onClick={onAddExpense}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-2xl bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-violet-600"
             >
               <Plus className="h-4 w-4" />
               Registrar primer gasto

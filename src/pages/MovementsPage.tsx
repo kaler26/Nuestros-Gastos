@@ -163,7 +163,7 @@ export function MovementsPage({ onEditExpense }: MovementsPageProps) {
             <button
               type="button"
               onClick={() => setMonthKey(currentMonthKey)}
-              className="mt-0.5 text-[11px] font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              className="mt-0.5 text-[11px] font-semibold text-violet-600 hover:underline dark:text-violet-300"
             >
               Ir al mes actual
             </button>
@@ -192,17 +192,17 @@ export function MovementsPage({ onEditExpense }: MovementsPageProps) {
             </div>
           </div>
 
-          <div className="rounded-2xl bg-emerald-50/70 p-2.5 dark:bg-emerald-950/30">
-            <div className="flex items-center justify-center gap-1 text-[11px] text-emerald-800 dark:text-emerald-300">
+          <div className="rounded-2xl bg-violet-50/70 p-2.5 dark:bg-violet-950/30">
+            <div className="flex items-center justify-center gap-1 text-[11px] text-violet-800 dark:text-violet-300">
               <Avatar
                 name={memberA.displayName}
                 photoURL={memberA.photoURL}
                 size="xs"
-                tone="emerald"
+                tone="violet"
               />
               <span className="truncate">{memberA.displayName}</span>
             </div>
-            <div className="tabular-nums mt-0.5 text-sm font-bold text-emerald-900 dark:text-emerald-200">
+            <div className="tabular-nums mt-0.5 text-sm font-bold text-violet-900 dark:text-violet-200">
               {formatEuroCents(monthlySummary.paidByACents)}
             </div>
           </div>
@@ -228,7 +228,7 @@ export function MovementsPage({ onEditExpense }: MovementsPageProps) {
             Balance acumulado hasta fin de mes:
           </span>
           {acc.amountOwedCents === 0 ? (
-            <span className="font-bold text-emerald-700 dark:text-emerald-400">
+            <span className="font-bold text-violet-600 dark:text-violet-300">
               En paz (0,00 €)
             </span>
           ) : (
@@ -293,7 +293,7 @@ export function MovementsPage({ onEditExpense }: MovementsPageProps) {
               placeholder="Buscar por descripción o nota..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-violet-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
           </div>
 
@@ -302,14 +302,14 @@ export function MovementsPage({ onEditExpense }: MovementsPageProps) {
             onClick={() => setShowFilters((v) => !v)}
             className={`relative flex items-center gap-1.5 rounded-2xl border px-3.5 py-2.5 text-xs font-semibold transition ${
               showFilters || activeFiltersCount > 0
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-200'
+                ? 'border-violet-500 bg-violet-50 text-violet-800 dark:border-violet-400 dark:bg-violet-950/40 dark:text-violet-200'
                 : 'border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filtros</span>
             {activeFiltersCount > 0 && (
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-violet-500 text-[10px] font-bold text-white">
                 {activeFiltersCount}
               </span>
             )}

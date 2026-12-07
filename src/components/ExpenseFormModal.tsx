@@ -231,7 +231,7 @@ export function ExpenseFormModal({
               onClick={() => setType('shared')}
               className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition ${
                 type === 'shared'
-                  ? 'bg-emerald-600 text-white shadow-sm'
+                  ? 'bg-violet-500 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
               }`}
             >
@@ -276,7 +276,7 @@ export function ExpenseFormModal({
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 required
-                className="tabular-nums w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-12 text-2xl font-bold text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+                className="tabular-nums w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-12 text-2xl font-bold text-slate-900 outline-none transition focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-400/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
               />
               <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl font-bold text-slate-400">
                 €
@@ -317,7 +317,7 @@ export function ExpenseFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               required
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/15 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 outline-none transition focus:border-violet-400 focus:bg-white focus:ring-4 focus:ring-violet-400/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           </div>
 
@@ -343,7 +343,7 @@ export function ExpenseFormModal({
                       }
                       className={`flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                         selected
-                          ? 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200'
+                          ? 'border-violet-500 bg-violet-50 text-violet-900 dark:border-violet-400 dark:bg-violet-950/50 dark:text-violet-200'
                           : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
@@ -351,7 +351,7 @@ export function ExpenseFormModal({
                         name={member.displayName}
                         photoURL={member.photoURL}
                         size="xs"
-                        tone={idx === 0 ? 'emerald' : 'sky'}
+                        tone={idx === 0 ? 'violet' : 'sky'}
                       />
                       <span className="truncate">{member.displayName}</span>
                     </button>
@@ -373,7 +373,7 @@ export function ExpenseFormModal({
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
                 required
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none transition focus:border-violet-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
               />
             </div>
           </div>
@@ -399,7 +399,7 @@ export function ExpenseFormModal({
                 <button
                   type="button"
                   onClick={() => setShowSplitOptions((v) => !v)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 hover:underline dark:text-violet-300"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Reparto {splitPercentage}/{100 - splitPercentage}
@@ -412,7 +412,7 @@ export function ExpenseFormModal({
                     <span className="font-medium text-slate-700 dark:text-slate-300">
                       Porcentaje que asume {payerMember.displayName}
                     </span>
-                    <span className="tabular-nums font-bold text-emerald-700 dark:text-emerald-400">
+                    <span className="tabular-nums font-bold text-violet-600 dark:text-violet-300">
                       {splitPercentage}% / {100 - splitPercentage}%
                     </span>
                   </div>
@@ -423,7 +423,7 @@ export function ExpenseFormModal({
                     step={5}
                     value={splitPercentage}
                     onChange={(e) => setSplitPercentage(Number(e.target.value))}
-                    className="w-full accent-emerald-600"
+                    className="w-full accent-violet-500"
                   />
                   <div className="mt-2 flex gap-2">
                     {[50, 60, 70, 100].map((pct) => (
@@ -433,7 +433,7 @@ export function ExpenseFormModal({
                         onClick={() => setSplitPercentage(pct)}
                         className={`flex-1 rounded-xl py-1 text-xs font-semibold ${
                           splitPercentage === pct
-                            ? 'bg-emerald-600 text-white'
+                            ? 'bg-violet-500 text-white'
                             : 'bg-white text-slate-600 dark:bg-slate-900 dark:text-slate-300'
                         }`}
                       >
@@ -454,7 +454,7 @@ export function ExpenseFormModal({
                       onClick={() => setCategoryId(cat.id)}
                       className={`flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-xs font-medium transition ${
                         selected
-                          ? 'border-emerald-600 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-100'
+                          ? 'border-violet-500 bg-violet-50 text-violet-950 ring-2 ring-violet-400/25 dark:border-violet-400 dark:bg-violet-950/50 dark:text-violet-100'
                           : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
                       }`}
                     >
@@ -492,7 +492,7 @@ export function ExpenseFormModal({
               placeholder="Detalles adicionales, ticket, motivo..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+              className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-violet-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           </div>
 
@@ -508,7 +508,7 @@ export function ExpenseFormModal({
           <button
             type="submit"
             disabled={submitting || !isOnline}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-400 to-violet-500 py-3.5 text-sm font-bold text-white shadow-md shadow-violet-500/25 transition hover:brightness-105 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Check className="h-5 w-5" />
             {submitting

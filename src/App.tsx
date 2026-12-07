@@ -22,7 +22,7 @@ function AppShell() {
   if (status === 'loading') {
     return (
       <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 bg-[#f6f8f7] dark:bg-[#090d16]">
-        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/30">
+        <div className="flex h-16 w-16 animate-pulse items-center justify-center rounded-3xl bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-lg shadow-violet-500/30">
           <AppLogo className="h-10 w-10" />
         </div>
         <p className="text-sm font-medium text-slate-500 dark:text-slate-400">

@@ -168,7 +168,7 @@ export function SettlementModal({
                 name={fromMember.displayName}
                 photoURL={fromMember.photoURL}
                 size="sm"
-                tone={fromUid === partnerPair[0].uid ? 'emerald' : 'sky'}
+                tone={fromUid === partnerPair[0].uid ? 'violet' : 'sky'}
               />
               <div className="min-w-0">
                 <div className="text-[10px] font-semibold uppercase text-slate-400">
@@ -184,7 +184,7 @@ export function SettlementModal({
               type="button"
               onClick={handleSwap}
               title="Invertir dirección"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-emerald-700 shadow-xs ring-1 ring-slate-200 transition hover:bg-emerald-50 dark:bg-slate-900 dark:text-emerald-400 dark:ring-slate-700"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-violet-600 shadow-xs ring-1 ring-slate-200 transition hover:bg-violet-50 dark:bg-slate-900 dark:text-violet-300 dark:ring-slate-700"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -202,7 +202,7 @@ export function SettlementModal({
                 name={toMember.displayName}
                 photoURL={toMember.photoURL}
                 size="sm"
-                tone={toUid === partnerPair[0].uid ? 'emerald' : 'sky'}
+                tone={toUid === partnerPair[0].uid ? 'violet' : 'sky'}
               />
             </div>
           </div>
@@ -221,7 +221,7 @@ export function SettlementModal({
                   onClick={() =>
                     setAmountInput(centsToInputString(balance.amountOwedCents))
                   }
-                  className="text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                  className="text-xs font-semibold text-violet-600 hover:underline dark:text-violet-300"
                 >
                   Total pendiente: {formatEuroCents(balance.amountOwedCents)}
                 </button>
@@ -236,7 +236,7 @@ export function SettlementModal({
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 required
-                className="tabular-nums w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-12 text-2xl font-bold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+                className="tabular-nums w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-12 text-2xl font-bold text-slate-900 outline-none focus:border-violet-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
               />
               <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xl font-bold text-slate-400">
                 €
@@ -246,7 +246,7 @@ export function SettlementModal({
             {parsedCents && (
               <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
                 {resultingNetForA === 0 ? (
-                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="font-semibold text-violet-600 dark:text-violet-300">
                     El saldo pendiente quedará a 0,00 € (en paz).
                   </span>
                 ) : (
@@ -274,7 +274,7 @@ export function SettlementModal({
               value={date}
               onChange={(e) => setDate(e.target.value)}
               required
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-violet-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           </div>
 
@@ -292,7 +292,7 @@ export function SettlementModal({
               placeholder="Ej: Transferencia bancaria o Bizum"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-400 focus:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900"
             />
           </div>
 
@@ -308,7 +308,7 @@ export function SettlementModal({
           <button
             type="submit"
             disabled={submitting || !isOnline}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-700 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition hover:brightness-105 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-400 to-violet-500 py-3.5 text-sm font-bold text-white shadow-md shadow-violet-500/25 transition hover:brightness-105 disabled:opacity-60"
           >
             <CheckCircle2 className="h-5 w-5" />
             {submitting ? 'Registrando...' : 'Confirmar liquidación'}

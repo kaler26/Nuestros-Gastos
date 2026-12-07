@@ -150,7 +150,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => void retryWorkspaceSetup()}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-violet-500 py-3 text-sm font-semibold text-white hover:bg-violet-600"
             >
               <RefreshCw className="h-4 w-4" />
               Reintentar
@@ -170,9 +170,9 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-gradient-to-b from-emerald-50/80 via-[#f6f8f7] to-slate-100 p-5 dark:from-emerald-950/25 dark:via-[#090d16] dark:to-[#090d16]">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-gradient-to-b from-violet-100/70 via-[#f6f8f7] to-slate-100 p-5 dark:from-violet-950/25 dark:via-[#090d16] dark:to-[#090d16]">
       <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/30">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-lg shadow-violet-500/30">
           <AppLogo className="h-10 w-10" />
         </div>
 
@@ -183,8 +183,8 @@ export function LoginPage() {
           Gestión privada de gastos compartidos en pareja
         </p>
 
-        <div className="mt-6 flex items-center gap-2.5 rounded-2xl bg-emerald-50/80 px-3.5 py-3 text-xs text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
-          <Lock className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <div className="mt-6 flex items-center gap-2.5 rounded-2xl bg-violet-50/80 px-3.5 py-3 text-xs text-violet-900 dark:bg-violet-950/40 dark:text-violet-200">
+          <Lock className="h-4 w-4 shrink-0 text-violet-500 dark:text-violet-300" />
           <span>
             Acceso exclusivo para las dos cuentas Gmail autorizadas del hogar.
           </span>
@@ -253,7 +253,7 @@ export function LoginPage() {
         </button>
 
         <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+          <ShieldCheck className="h-3.5 w-3.5 text-violet-500" />
           <span>Protegido con Firebase Auth y Firestore Rules</span>
         </div>
       </div>
