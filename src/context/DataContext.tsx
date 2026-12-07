@@ -88,11 +88,12 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    const handleErr = (err: Error) => {
+    const handleErr = (source: string) => (err: Error) => {
+      console.error(`[Firestore sync error en ${source}]`, err);
       const code = (err as { code?: string })?.code ?? '';
       if (code === 'permission-denied') {
         setSyncError(
-          'Permiso denegado en Firestore. Verifica que los UID de ambos usuarios están en firestore.rules.'
+          `Permiso denegado en Firestore (${source}). Verifica que las reglas publicadas coinciden con firestore.rules.`
         );
       } else {
         setSyncError('Error de sincronización con Firestore. Reintentando...');
@@ -107,7 +108,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         loadedFlags.workspace = true;
         checkAllLoaded();
       },
-      handleErr
+      handleErr('couples')
     );
 
     const unsubMembers = subscribeCoupleMembers(
@@ -117,7 +118,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         loadedFlags.members = true;
         checkAllLoaded();
       },
-      handleErr
+      handleErr('users')
     );
 
     const unsubCategories = subscribeCategories(
@@ -127,7 +128,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         loadedFlags.categories = true;
         checkAllLoaded();
       },
-      handleErr
+      handleErr('categories')
     );
 
     const unsubExpenses = subscribeExpenses(
@@ -137,7 +138,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         loadedFlags.expenses = true;
         checkAllLoaded();
       },
-      handleErr
+      handleErr('expenses')
     );
 
     const unsubSettlements = subscribeSettlements(
@@ -147,7 +148,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         loadedFlags.settlements = true;
         checkAllLoaded();
       },
-      handleErr
+      handleErr('settlements')
     );
 
     return () => {
