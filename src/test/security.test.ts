@@ -49,6 +49,9 @@ describe('Restricción de acceso y reglas de seguridad Firestore', () => {
     expect(rules).toContain('function authorizedEmails()');
     expect(rules).toContain('dumber.wow@gmail.com');
     expect(rules).toContain('laura.lmp94@gmail.com');
+    expect(rules).toContain('48wL1XbiNhhLwlqX2tng7zdZMGI3');
+    expect(rules).toContain('8tuGeqYsnyPXy5v0EHdwHrVuFN22');
+    expect(rules).not.toContain('REEMPLAZAR_CON_UID');
     expect(rules).toContain('request.auth.uid in authorizedUids()');
     expect(rules).toContain('request.auth.token.email_verified == true');
     expect(rules).toContain('request.auth.token.email in authorizedEmails()');
