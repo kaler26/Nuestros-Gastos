@@ -1,0 +1,310 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // CONFIGURACIÓN OBLIGATORIA DE SEGURIDAD (SOLO DOS USUARIOS AUTORIZADOS)
+    // =========================================================================
+    // Sustituye los valores de ejemplo por los UID reales de Firebase Auth
+    // y las dos direcciones Gmail verificadas de la pareja.
+    // Cómo obtener los UID: Firebase Console -> Authentication -> Users.
+    // =========================================================================
+    function authorizedUids() {
+      return [
+        'REEMPLAZAR_CON_UID_USUARIO_1',
+        'REEMPLAZAR_CON_UID_USUARIO_2'
+      ];
+    }
+
+    function authorizedEmails() {
+      return [
+        'dumber.wow@gmail.com',
+        'laura.lmp94@gmail.com'
+      ];
+    }
+
+    // ---- Funciones auxiliares de autenticación y autorización ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAuthorizedUser() {
+      return isSignedIn()
+        && request.auth.uid in authorizedUids()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in authorizedEmails();
+    }
+
+    function isCoupleMember(coupleId) {
+      return isAuthorizedUser()
+        && exists(/databases/$(database)/documents/couples/$(coupleId))
+        && request.auth.uid in get(/databases/$(database)/documents/couples/$(coupleId)).data.memberUids;
+    }
+
+    function isValidDateString(value) {
+      return value is string && value.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidCents(value) {
+      return value is int && value > 0 && value <= 100000000;
+    }
+
+    function isValidExpense(data, expenseId) {
+      return data.keys().hasAll([
+          'id',
+          'coupleId',
+          'description',
+          'amount',
+          'date',
+          'categoryId',
+          'paidBy',
+          'receivedBy',
+          'type',
+          'splitPercentage',
+          'notes',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'coupleId',
+          'description',
+          'amount',
+          'date',
+          'categoryId',
+          'paidBy',
+          'receivedBy',
+          'type',
+          'splitPercentage',
+          'notes',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id == expenseId
+        && data.coupleId is string
+        && data.description is string
+        && data.description.size() >= 1
+        && data.description.size() <= 140
+        && isValidCents(data.amount)
+        && isValidDateString(data.date)
+        && data.paidBy in authorizedUids()
+        && data.type in ['shared', 'transfer']
+        && (
+          (
+            data.type == 'shared'
+            && data.categoryId is string
+            && data.categoryId.size() >= 1
+            && data.categoryId.size() <= 64
+            && data.receivedBy == null
+            && data.splitPercentage is int
+            && data.splitPercentage >= 0
+            && data.splitPercentage <= 100
+          )
+          ||
+          (
+            data.type == 'transfer'
+            && data.categoryId == null
+            && data.receivedBy in authorizedUids()
+            && data.receivedBy != data.paidBy
+            && data.splitPercentage == 0
+          )
+        )
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdBy in authorizedUids()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSettlement(data, settlementId) {
+      return data.keys().hasAll([
+          'id',
+          'coupleId',
+          'fromUid',
+          'toUid',
+          'amount',
+          'date',
+          'notes',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'coupleId',
+          'fromUid',
+          'toUid',
+          'amount',
+          'date',
+          'notes',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id == settlementId
+        && data.coupleId is string
+        && data.fromUid in authorizedUids()
+        && data.toUid in authorizedUids()
+        && data.fromUid != data.toUid
+        && isValidCents(data.amount)
+        && isValidDateString(data.date)
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdBy in authorizedUids()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data, categoryId) {
+      return data.keys().hasAll([
+          'id',
+          'coupleId',
+          'name',
+          'icon',
+          'color',
+          'isDefault',
+          'order',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'coupleId',
+          'name',
+          'icon',
+          'color',
+          'isDefault',
+          'order',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id == categoryId
+        && data.coupleId is string
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 50
+        && data.icon is string
+        && data.icon.size() >= 1
+        && data.icon.size() <= 40
+        && data.color is string
+        && data.color.matches('^#[0-9A-Fa-f]{6}$')
+        && data.isDefault is bool
+        && data.order is int
+        && data.order >= 0
+        && data.createdBy in authorizedUids()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ---- Colección: users ----
+    match /users/{userId} {
+      allow read: if isAuthorizedUser() && userId in authorizedUids();
+      allow create, update: if isAuthorizedUser()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['uid', 'email', 'displayName', 'photoURL', 'coupleId', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'coupleId', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1
+        && request.resource.data.displayName.size() <= 100
+        && (request.resource.data.photoURL == null || request.resource.data.photoURL is string)
+        && request.resource.data.coupleId is string
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    // ---- Colección: couples ----
+    match /couples/{coupleId} {
+      allow read: if isAuthorizedUser();
+      allow create: if isAuthorizedUser()
+        && request.resource.data.keys().hasAll(['id', 'name', 'memberUids', 'allowedEmails', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['id', 'name', 'memberUids', 'allowedEmails', 'createdAt', 'updatedAt'])
+        && request.resource.data.id == coupleId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() >= 1
+        && request.resource.data.memberUids.size() <= 2
+        && request.resource.data.memberUids.hasOnly(authorizedUids())
+        && request.auth.uid in request.resource.data.memberUids
+        && request.resource.data.allowedEmails is list
+        && request.resource.data.allowedEmails.hasOnly(authorizedEmails())
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if isAuthorizedUser()
+        && request.resource.data.keys().hasOnly(['id', 'name', 'memberUids', 'allowedEmails', 'createdAt', 'updatedAt'])
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.memberUids is list
+        && request.resource.data.memberUids.size() >= 1
+        && request.resource.data.memberUids.size() <= 2
+        && request.resource.data.memberUids.hasOnly(authorizedUids())
+        && request.resource.data.memberUids.hasAll(resource.data.memberUids)
+        && request.resource.data.allowedEmails == resource.data.allowedEmails
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
+
+    // ---- Colección: categories ----
+    match /categories/{categoryId} {
+      allow read: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+      allow create: if isAuthorizedUser()
+        && isCoupleMember(request.resource.data.coupleId)
+        && isValidCategory(request.resource.data, categoryId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAuthorizedUser()
+        && isCoupleMember(resource.data.coupleId)
+        && isValidCategory(request.resource.data, categoryId)
+        && request.resource.data.coupleId == resource.data.coupleId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+    }
+
+    // ---- Colección: expenses ----
+    match /expenses/{expenseId} {
+      allow read: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+      allow create: if isAuthorizedUser()
+        && isCoupleMember(request.resource.data.coupleId)
+        && isValidExpense(request.resource.data, expenseId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAuthorizedUser()
+        && isCoupleMember(resource.data.coupleId)
+        && isValidExpense(request.resource.data, expenseId)
+        && request.resource.data.coupleId == resource.data.coupleId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+    }
+
+    // ---- Colección: settlements ----
+    match /settlements/{settlementId} {
+      allow read: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+      allow create: if isAuthorizedUser()
+        && isCoupleMember(request.resource.data.coupleId)
+        && isValidSettlement(request.resource.data, settlementId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAuthorizedUser()
+        && isCoupleMember(resource.data.coupleId)
+        && isValidSettlement(request.resource.data, settlementId)
+        && request.resource.data.coupleId == resource.data.coupleId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+    }
+
+    // Denegar cualquier otra ruta por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
