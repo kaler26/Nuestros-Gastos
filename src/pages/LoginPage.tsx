@@ -27,6 +27,10 @@ export function LoginPage() {
 
   const [copied, setCopied] = useState(false);
 
+  const isInAppBrowser =
+    typeof navigator !== 'undefined' &&
+    /WhatsApp|Instagram|FBAN|FBAV|Line\/|Telegram/i.test(navigator.userAgent);
+
   const handleCopyUid = async (uid: string) => {
     try {
       await navigator.clipboard.writeText(uid);
@@ -184,6 +188,14 @@ export function LoginPage() {
             Acceso exclusivo para las dos cuentas Gmail autorizadas del hogar.
           </span>
         </div>
+
+        {isInAppBrowser && (
+          <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            Parece que abriste este enlace desde una app (WhatsApp/Instagram).
+            Para iniciar sesión con Google sin bloqueos, ábrelo en{' '}
+            <strong>Chrome</strong> o <strong>Safari</strong>.
+          </div>
+        )}
 
         {status === 'denied' && (
           <div

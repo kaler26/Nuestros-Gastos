@@ -8,8 +8,6 @@ import React, {
 import {
   onAuthStateChanged,
   signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
   signOut,
   type User,
 } from 'firebase/auth';
@@ -97,14 +95,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Procesar resultado si volvió de signInWithRedirect en navegadores móviles
-    void getRedirectResult(auth).catch((err) => {
-      const code = (err as { code?: string })?.code;
-      if (code && code !== 'auth/popup-closed-by-user') {
-        setAuthError('No se pudo completar el inicio de sesión con Google.');
-      }
-    });
-
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       if (!fbUser) {
         setUser(null);
@@ -146,14 +136,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         code === 'auth/popup-blocked' ||
         code === 'auth/operation-not-supported-in-this-environment'
       ) {
-        try {
-          await signInWithRedirect(auth, createGoogleProvider());
-          return;
-        } catch {
-          setAuthError(
-            'El navegador bloqueó la ventana de Google. Permite ventanas emergentes e inténtalo de nuevo.'
-          );
-        }
+        setAuthError(
+          'El navegador bloqueó la ventana de Google o estás en un navegador integrado (como WhatsApp). Abre la web directamente en Chrome o Safari y permite las ventanas emergentes.'
+        );
       } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         setAuthError('Inicio de sesión cancelado.');
       } else if (code === 'auth/network-request-failed') {

@@ -11,7 +11,7 @@ service cloud.firestore {
     // =========================================================================
     function authorizedUids() {
       return [
-        'REEMPLAZAR_CON_UID_USUARIO_1',
+        '48wL1XbiNhhLwlqX2tng7zdZMGI3',
         'REEMPLAZAR_CON_UID_USUARIO_2'
       ];
     }
