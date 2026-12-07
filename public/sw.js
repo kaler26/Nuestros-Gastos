@@ -2,20 +2,27 @@
 // SEGURIDAD: Solo cachea recursos estáticos de la propia aplicación (App Shell).
 // NUNCA almacena documentos de Firestore, tokens ni peticiones autenticadas.
 
-const CACHE_NAME = 'nuestros-gastos-static-v5';
+const CACHE_NAME = 'nuestros-gastos-static-v6';
 const APP_SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/icon.svg',
+  './manifest.webmanifest?v=5',
+  './icons/icon-192.png?v=5',
+  './icons/icon-512.png?v=5',
+  './icons/icon-maskable-512.png?v=5',
+  './icons/apple-touch-icon.png?v=5',
+  './icons/icon.svg?v=5',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        APP_SHELL.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' }))
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -38,36 +45,39 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
-  // Solo GET y mismo origen (excluir Firestore, Auth y APIs externas)
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (request.headers.has('authorization')) return;
 
-  // Navegación SPA: red primero, con respaldo del cascarón estático
-  if (request.mode === 'navigate') {
+  // Navegación SPA, manifiesto e iconos: red primero con respaldo en caché
+  const isNetworkFirst =
+    request.mode === 'navigate' ||
+    url.pathname.includes('/icons/') ||
+    url.pathname.endsWith('.webmanifest');
+
+  if (isNetworkFirst) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && response.type === 'basic') {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+            const cacheKey =
+              request.mode === 'navigate' ? './index.html' : request;
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() =>
+          caches.match(request.mode === 'navigate' ? './index.html' : request)
+        )
     );
     return;
   }
 
-  // Recursos estáticos (JS, CSS, iconos): cache-first con actualización en segundo plano
-  const isStaticAsset =
-    url.pathname.includes('/assets/') ||
-    url.pathname.includes('/icons/') ||
-    url.pathname.endsWith('.webmanifest');
-
-  if (!isStaticAsset) return;
+  // Bundles con hash (/assets/*.js, /assets/*.css): cache-first
+  if (!url.pathname.includes('/assets/')) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {
