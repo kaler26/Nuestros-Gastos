@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useData } from '../context/DataContext';
+import { AppLogo } from './AppLogo';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -28,8 +29,8 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
       <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/85 safe-top">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 pb-3 pt-1">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-base font-bold text-white shadow-sm shadow-emerald-600/25">
-              €
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-sm shadow-emerald-600/25">
+              <AppLogo className="h-6 w-6" />
             </div>
             <div>
               <h1 className="text-base font-bold leading-tight tracking-tight">

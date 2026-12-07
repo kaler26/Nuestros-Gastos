@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { AppLogo } from '../components/AppLogo';
 import { isWhitelistConfigured } from '../config/coupleConfig';
 import { isFirebaseConfigured } from '../lib/firebase';
 
@@ -171,8 +172,8 @@ export function LoginPage() {
   return (
     <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-gradient-to-b from-emerald-50/80 via-[#f6f8f7] to-slate-100 p-5 dark:from-emerald-950/25 dark:via-[#090d16] dark:to-[#090d16]">
       <div className="w-full max-w-sm rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xl shadow-slate-900/5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-3xl font-bold text-white shadow-lg shadow-emerald-600/30">
-          €
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white shadow-lg shadow-emerald-600/30">
+          <AppLogo className="h-10 w-10" />
         </div>
 
         <h1 className="text-center text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
