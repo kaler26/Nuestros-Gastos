@@ -131,3 +131,23 @@ export interface MonthlySummary {
 }
 
 export type StatsPeriod = '1m' | '3m' | '6m' | '1y' | 'all';
+
+export type PersonalMovementKind = 'income' | 'expense';
+export type PersonalCostType = 'fixed' | 'variable';
+
+export interface PersonalMovement {
+  id: string;
+  ownerUid: string;
+  kind: PersonalMovementKind;
+  /** 'fixed' | 'variable' para gastos propios; null para ingresos */
+  costType: PersonalCostType | null;
+  description: string;
+  /** Importe en céntimos enteros */
+  amount: number;
+  /** Fecha calendario local YYYY-MM-DD */
+  date: string;
+  categoryId: string;
+  notes: string;
+  createdAt: number;
+  updatedAt: number;
+}

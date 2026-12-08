@@ -12,6 +12,7 @@ import {
   subscribeCoupleMembers,
   subscribeCoupleWorkspace,
   subscribeExpenses,
+  subscribePersonalMovements,
   subscribeSettlements,
 } from '../services/firestoreService';
 import type {
@@ -19,6 +20,7 @@ import type {
   CoupleMember,
   CoupleWorkspace,
   Expense,
+  PersonalMovement,
   Settlement,
 } from '../types/domain';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
@@ -31,6 +33,7 @@ interface DataContextValue {
   categories: Category[];
   expenses: Expense[];
   settlements: Settlement[];
+  personalMovements: PersonalMovement[];
   loading: boolean;
   syncError: string | null;
   isOnline: boolean;
@@ -49,6 +52,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [settlements, setSettlements] = useState<Settlement[]>([]);
+  const [personalMovements, setPersonalMovements] = useState<PersonalMovement[]>([]);
   const [loading, setLoading] = useState(true);
   const [syncError, setSyncError] = useState<string | null>(null);
 
@@ -60,6 +64,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       setCategories([]);
       setExpenses([]);
       setSettlements([]);
+      setPersonalMovements([]);
       setSyncError(null);
       setLoading(false);
       return;
@@ -151,12 +156,21 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       handleErr('settlements')
     );
 
+    const unsubPersonal = subscribePersonalMovements(
+      user.uid,
+      (list) => {
+        setPersonalMovements(list);
+      },
+      handleErr('personal_movements')
+    );
+
     return () => {
       unsubWorkspace();
       unsubMembers();
       unsubCategories();
       unsubExpenses();
       unsubSettlements();
+      unsubPersonal();
     };
   }, [status, user, backendRuleError]);
 
@@ -218,6 +232,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         categories,
         expenses,
         settlements,
+        personalMovements,
         loading,
         syncError,
         isOnline,

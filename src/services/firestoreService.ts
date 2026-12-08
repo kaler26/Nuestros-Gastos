@@ -26,6 +26,9 @@ import type {
   CoupleWorkspace,
   Expense,
   MovementType,
+  PersonalCostType,
+  PersonalMovement,
+  PersonalMovementKind,
   Settlement,
 } from '../types/domain';
 
@@ -463,4 +466,113 @@ export async function updateCoupleName(
     name: name.trim(),
     updatedAt: serverTimestamp(),
   });
+}
+
+export function subscribePersonalMovements(
+  ownerUid: string,
+  onData: (movements: PersonalMovement[]) => void,
+  onError: (error: Error) => void
+): Unsubscribe {
+  const firestore = requireDb();
+  // Consulta por un único campo (ownerUid) para no requerir índice compuesto manual
+  const q = query(
+    collection(firestore, 'personal_movements'),
+    where('ownerUid', '==', ownerUid)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list: PersonalMovement[] = snap.docs
+        .map((docSnap) => {
+          const d = docSnap.data();
+          const kind: PersonalMovementKind =
+            d.kind === 'income' ? 'income' : 'expense';
+          const costType: PersonalCostType | null =
+            kind === 'income'
+              ? null
+              : d.costType === 'fixed'
+                ? 'fixed'
+                : 'variable';
+
+          return {
+            id: docSnap.id,
+            ownerUid: String(d.ownerUid ?? ownerUid),
+            kind,
+            costType,
+            description: String(d.description ?? ''),
+            amount: Number(d.amount ?? 0),
+            date: String(d.date ?? ''),
+            categoryId: String(d.categoryId ?? 'per_otros'),
+            notes: String(d.notes ?? ''),
+            createdAt: toMillis(d.createdAt),
+            updatedAt: toMillis(d.updatedAt),
+          };
+        })
+        .sort((a, b) => {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return b.createdAt - a.createdAt;
+        });
+      onData(list);
+    },
+    (err) => onError(err)
+  );
+}
+
+export interface SavePersonalMovementInput {
+  ownerUid: string;
+  kind: PersonalMovementKind;
+  costType: PersonalCostType | null;
+  description: string;
+  amount: number;
+  date: string;
+  categoryId: string;
+  notes: string;
+}
+
+export async function createPersonalMovement(
+  input: SavePersonalMovementInput
+): Promise<string> {
+  const firestore = requireDb();
+  assertOnline();
+
+  const ref = doc(collection(firestore, 'personal_movements'));
+  await setDoc(ref, {
+    id: ref.id,
+    ownerUid: input.ownerUid,
+    kind: input.kind,
+    costType: input.kind === 'income' ? null : (input.costType ?? 'variable'),
+    description: input.description.trim(),
+    amount: Math.round(input.amount),
+    date: input.date,
+    categoryId: input.categoryId,
+    notes: input.notes.trim(),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function updatePersonalMovement(
+  movementId: string,
+  input: Omit<SavePersonalMovementInput, 'ownerUid'>
+): Promise<void> {
+  const firestore = requireDb();
+  assertOnline();
+
+  await updateDoc(doc(firestore, 'personal_movements', movementId), {
+    kind: input.kind,
+    costType: input.kind === 'income' ? null : (input.costType ?? 'variable'),
+    description: input.description.trim(),
+    amount: Math.round(input.amount),
+    date: input.date,
+    categoryId: input.categoryId,
+    notes: input.notes.trim(),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+export async function deletePersonalMovement(movementId: string): Promise<void> {
+  const firestore = requireDb();
+  assertOnline();
+  await deleteDoc(doc(firestore, 'personal_movements', movementId));
 }

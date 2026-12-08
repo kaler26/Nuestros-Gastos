@@ -56,6 +56,9 @@ describe('Restricción de acceso y reglas de seguridad Firestore', () => {
     expect(rules).toContain('request.auth.token.email_verified == true');
     expect(rules).toContain('request.auth.token.email.lower() in authorizedEmails()');
     expect(rules).toContain('allow read: if isAuthorizedUser();');
+    expect(rules).toContain('match /personal_movements/{movementId}');
+    expect(rules).toContain('resource.data.ownerUid == request.auth.uid');
+    expect(rules).toContain('request.resource.data.ownerUid == request.auth.uid');
     expect(rules).toContain('function isCoupleMember(coupleId)');
     expect(rules).toContain('function isValidExpense(data, expenseId)');
     expect(rules).toContain('function isValidSettlement(data, settlementId)');

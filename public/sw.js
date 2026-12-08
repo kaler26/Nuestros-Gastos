@@ -2,7 +2,7 @@
 // SEGURIDAD: Solo cachea recursos estáticos de la propia aplicación (App Shell).
 // NUNCA almacena documentos de Firestore, tokens ni peticiones autenticadas.
 
-const CACHE_NAME = 'nuestros-gastos-static-v6';
+const CACHE_NAME = 'nuestros-gastos-static-v7';
 const APP_SHELL = [
   './',
   './index.html',

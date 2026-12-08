@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   BarChart3,
   Home,
@@ -8,6 +8,7 @@ import {
   Plus,
   Sun,
   User,
+  Wallet,
   WifiOff,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
@@ -17,11 +18,18 @@ import { AppLogo } from './AppLogo';
 interface LayoutProps {
   children: React.ReactNode;
   onAddExpense: () => void;
+  onAddPersonal: () => void;
 }
 
-export function Layout({ children, onAddExpense }: LayoutProps) {
+export function Layout({
+  children,
+  onAddExpense,
+  onAddPersonal,
+}: LayoutProps) {
   const { resolvedTheme, toggleTheme } = useTheme();
   const { workspace, isOnline, syncError } = useData();
+  const location = useLocation();
+  const isPersonalRoute = location.pathname === '/personal';
 
   return (
     <div className="min-h-[100dvh] bg-[#f6f8f7] text-slate-900 transition-colors dark:bg-[#090d16] dark:text-slate-100">
@@ -37,7 +45,9 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
                 {workspace?.name || 'Nuestros Gastos'}
               </h1>
               <p className="text-[11px] font-medium text-violet-600 dark:text-violet-300">
-                Espacio privado en pareja
+                {isPersonalRoute
+                  ? 'Finanzas personales privadas'
+                  : 'Espacio privado en pareja'}
               </p>
             </div>
           </div>
@@ -80,19 +90,35 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
       </header>
 
       {/* Contenido principal */}
-      <main className="mx-auto max-w-3xl px-4 pb-28 pt-5">{children}</main>
+      <main className="mx-auto max-w-3xl px-4 pb-36 pt-5">{children}</main>
 
-      {/* Barra de navegación inferior móvil con botón central destacado */}
+      {/* Botón flotante para añadir movimiento (compartido o personal según pestaña) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-30 mx-auto flex max-w-3xl justify-end px-4 pb-[env(safe-area-inset-bottom)]">
+        <button
+          type="button"
+          onClick={isPersonalRoute ? onAddPersonal : onAddExpense}
+          aria-label={
+            isPersonalRoute
+              ? 'Añadir ingreso o gasto personal'
+              : 'Añadir gasto o pago'
+          }
+          className="pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-lg shadow-violet-500/35 ring-4 ring-[#f6f8f7] transition hover:brightness-105 active:scale-95 dark:ring-[#090d16]"
+        >
+          <Plus className="h-7 w-7 stroke-[2.5]" />
+        </button>
+      </div>
+
+      {/* Barra de navegación inferior móvil con 5 secciones */}
       <nav
         aria-label="Navegación principal"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 backdrop-blur-lg dark:border-slate-800/80 dark:bg-slate-950/95 safe-bottom"
       >
-        <div className="mx-auto grid max-w-3xl grid-cols-5 items-center px-2 pt-1.5">
+        <div className="mx-auto grid max-w-3xl grid-cols-5 items-center px-1 pt-1.5">
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
+              `flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-tight transition ${
                 isActive
                   ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
@@ -100,13 +126,13 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             }
           >
             <Home className="h-5 w-5" />
-            <span>Inicio</span>
+            <span className="truncate">Inicio</span>
           </NavLink>
 
           <NavLink
             to="/movimientos"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
+              `flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-tight transition ${
                 isActive
                   ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
@@ -114,25 +140,27 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             }
           >
             <ListOrdered className="h-5 w-5" />
-            <span>Movimientos</span>
+            <span className="truncate">Movimientos</span>
           </NavLink>
 
-          {/* Botón central destacado para añadir gasto */}
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={onAddExpense}
-              aria-label="Añadir gasto o pago"
-              className="-mt-6 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-violet-500 text-white shadow-lg shadow-violet-500/35 ring-4 ring-[#f6f8f7] transition hover:brightness-105 active:scale-95 dark:ring-[#090d16]"
-            >
-              <Plus className="h-7 w-7 stroke-[2.5]" />
-            </button>
-          </div>
+          <NavLink
+            to="/personal"
+            className={({ isActive }) =>
+              `flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-tight transition ${
+                isActive
+                  ? 'text-violet-600 dark:text-violet-300'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              }`
+            }
+          >
+            <Wallet className="h-5 w-5" />
+            <span className="truncate">Personal</span>
+          </NavLink>
 
           <NavLink
             to="/estadisticas"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
+              `flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-tight transition ${
                 isActive
                   ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
@@ -140,13 +168,13 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             }
           >
             <BarChart3 className="h-5 w-5" />
-            <span>Estadísticas</span>
+            <span className="truncate">Estadísticas</span>
           </NavLink>
 
           <NavLink
             to="/perfil"
             className={({ isActive }) =>
-              `flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition ${
+              `flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10px] font-semibold tracking-tight transition ${
                 isActive
                   ? 'text-violet-600 dark:text-violet-300'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
@@ -154,7 +182,7 @@ export function Layout({ children, onAddExpense }: LayoutProps) {
             }
           >
             <User className="h-5 w-5" />
-            <span>Perfil</span>
+            <span className="truncate">Perfil</span>
           </NavLink>
         </div>
       </nav>

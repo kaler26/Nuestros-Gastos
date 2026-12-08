@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppLogo } from './components/AppLogo';
 import { ExpenseFormModal } from './components/ExpenseFormModal';
 import { Layout } from './components/Layout';
+import { PersonalMovementModal } from './components/PersonalMovementModal';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -10,14 +11,18 @@ import { ToastProvider } from './context/ToastContext';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { MovementsPage } from './pages/MovementsPage';
+import { PersonalPage } from './pages/PersonalPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { StatisticsPage } from './pages/StatisticsPage';
-import type { Expense } from './types/domain';
+import type { Expense, PersonalMovement } from './types/domain';
 
 function AppShell() {
   const { status, backendRuleError } = useAuth();
   const [modalOpen, setModalOpen] = useState(false);
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [personalModalOpen, setPersonalModalOpen] = useState(false);
+  const [editingPersonal, setEditingPersonal] =
+    useState<PersonalMovement | null>(null);
 
   if (status === 'loading') {
     return (
@@ -46,9 +51,22 @@ function AppShell() {
     setModalOpen(true);
   };
 
+  const openNewPersonal = () => {
+    setEditingPersonal(null);
+    setPersonalModalOpen(true);
+  };
+
+  const openEditPersonal = (movement: PersonalMovement) => {
+    setEditingPersonal(movement);
+    setPersonalModalOpen(true);
+  };
+
   return (
     <>
-      <Layout onAddExpense={openNewExpense}>
+      <Layout
+        onAddExpense={openNewExpense}
+        onAddPersonal={openNewPersonal}
+      >
         <Routes>
           <Route
             path="/"
@@ -63,6 +81,15 @@ function AppShell() {
             path="/movimientos"
             element={<MovementsPage onEditExpense={openEditExpense} />}
           />
+          <Route
+            path="/personal"
+            element={
+              <PersonalPage
+                onAddPersonal={openNewPersonal}
+                onEditPersonal={openEditPersonal}
+              />
+            }
+          />
           <Route path="/estadisticas" element={<StatisticsPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -75,6 +102,15 @@ function AppShell() {
         onClose={() => {
           setModalOpen(false);
           setEditingExpense(null);
+        }}
+      />
+
+      <PersonalMovementModal
+        open={personalModalOpen}
+        editingMovement={editingPersonal}
+        onClose={() => {
+          setPersonalModalOpen(false);
+          setEditingPersonal(null);
         }}
       />
     </>

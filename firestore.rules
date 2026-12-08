@@ -200,6 +200,55 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidPersonalMovement(data, movementId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'kind',
+          'costType',
+          'description',
+          'amount',
+          'date',
+          'categoryId',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'kind',
+          'costType',
+          'description',
+          'amount',
+          'date',
+          'categoryId',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id == movementId
+        && data.ownerUid in authorizedUids()
+        && data.kind in ['income', 'expense']
+        && (
+          (data.kind == 'income' && data.costType == null)
+          ||
+          (data.kind == 'expense' && data.costType in ['fixed', 'variable'])
+        )
+        && data.description is string
+        && data.description.size() >= 1
+        && data.description.size() <= 140
+        && isValidCents(data.amount)
+        && isValidDateString(data.date)
+        && data.categoryId is string
+        && data.categoryId.size() >= 1
+        && data.categoryId.size() <= 64
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     // ---- Colección: users ----
     match /users/{userId} {
       allow read: if isAuthorizedUser();
@@ -300,6 +349,23 @@ service cloud.firestore {
         && request.resource.data.createdBy == resource.data.createdBy
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isAuthorizedUser() && isCoupleMember(resource.data.coupleId);
+    }
+
+    // ---- Colección privada individual: personal_movements ----
+    // Solo el propietario (ownerUid == request.auth.uid) puede leer o modificar.
+    match /personal_movements/{movementId} {
+      allow read: if isAuthorizedUser()
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if isAuthorizedUser()
+        && request.resource.data.ownerUid == request.auth.uid
+        && isValidPersonalMovement(request.resource.data, movementId);
+      allow update: if isAuthorizedUser()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isValidPersonalMovement(request.resource.data, movementId);
+      allow delete: if isAuthorizedUser()
+        && resource.data.ownerUid == request.auth.uid;
     }
 
     // Denegar cualquier otra ruta por defecto
